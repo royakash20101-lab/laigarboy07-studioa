@@ -1,0 +1,6 @@
+{
+  "name": "LAIGARBOY07 STUDIO AI",
+  "description": "Personal bilingual Hindi and English AI Studio featuring AI Chat, Vector Image Studio, Animated Storyboard Video Studio, Code Generator, and Voice Assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

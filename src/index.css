@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+@keyframes kenBurnsZoomIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(0, -1.5%, 0);
+  }
+}
+
+@keyframes kenBurnsZoomOut {
+  0% {
+    transform: scale(1.09) translate3d(0, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurnsPanLeft {
+  0% {
+    transform: scale(1.08) translate3d(2.5%, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-2.5%, 0, 0);
+  }
+}
+
+@keyframes kenBurnsPanRight {
+  0% {
+    transform: scale(1.08) translate3d(-2.5%, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(2.5%, 0, 0);
+  }
+}
+
+.motion-zoom-in {
+  animation: kenBurnsZoomIn 6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.motion-zoom-out {
+  animation: kenBurnsZoomOut 6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.motion-pan-left {
+  animation: kenBurnsPanLeft 6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.motion-pan-right {
+  animation: kenBurnsPanRight 6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  animation: voiceBar 0.85s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-zoom-in,
+  .motion-zoom-out,
+  .motion-pan-left,
+  .motion-pan-right,
+  .voice-bar {
+    animation: none !important;
+  }
+}
